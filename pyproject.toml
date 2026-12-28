@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generator-traps"
+version = "0.1.0"
+description = "Scan Python for generator/iterator mistakes: exhausted iterators reused, always-true truthiness tests, len()/indexing a generator, lost return values, send() before next(), StopIteration becoming RuntimeError, mutation during iteration, zip truncation, infinite iterators"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+generator-traps = "generator_traps.cli:main"
+
+[tool.setuptools]
+packages = ["generator_traps"]
